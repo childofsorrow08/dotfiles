@@ -25,17 +25,12 @@ in
         ./globalapps/appimagerun.nix
         ./globalapps/obs.nix
         ./globalapps/steam.nix
+
         "${home-manager}/nixos"
+        ./home/default.nix
     ];
 
-    home-manager = {
-        useGlobalPkgs = true;
-        useUserPackages = true;
-
-        sharedModules = [
-            (import "${plasma-manager}/modules")
-        ];
-
-        users.childofsorrow = import ./home;
-    };
+    home-manager.sharedModules = [
+        (import "${plasma-manager}/modules")
+    ];
 }
