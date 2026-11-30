@@ -1,0 +1,7 @@
+{ ... }:
+
+{
+    imports = [
+        ./childofsorrow/childofsorrow.nix
+    ];
+}
